@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C. Rajesha - AIML Engineer</title>
+    <style>
+        /* --- AMBER/GOLD SINGLE-COLOR THEME --- */
+        :root {
+            --primary-color: #28a53d; /* Warm Amber/Gold */
+            --secondary-color: #0d0d0d; /* Primary dark background */
+            --background-color: #000000; /* Deepest black background */
+            --text-color: #f0f0f0;
+            --border-glow: 0 0 10px var(--primary-color);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Container for central content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            border: 1px solid var(--primary-color);
+            box-shadow: var(--border-glow);
+            background: var(--secondary-color);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Section */
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: var(--border-glow);
+            letter-spacing: 2px;
+        }
+
+        header p {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .cta-button {
+            display: block;
+            width: 300px;
+            margin: 30px auto 50px auto;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--secondary-color); /* Text color is dark background color */
+            background-color: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+
+        .cta-button:hover {
+            background-color: #e60f00;
+            box-shadow: 0 0 20px var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* --- Section Styling (used for Village and Photo Gallery) --- */
+        .page-section {
+            padding-top: 40px;
+            border-top: 1px dashed rgba(255, 196, 0, 0.3);
+            margin-top: 30px;
+        }
+
+        .page-section h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .content-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex-basis: 45%;
+            padding: 20px;
+            border: 1px solid var(--primary-color); /* Used primary color for border */
+            background: #141414; /* Slightly lighter dark background */
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 5px rgba(76, 0, 255, 0.2);
+            min-width: 300px;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        /* --- Forms and Lists --- */
+        .form-group input:not([type="file"]) {
+            width: 100%;
+            padding: 10px;
+            background: #222; /* Single dark shade */
+            border: 1px solid var(--primary-color);
+            color: var(--text-color);
+            font-size: 1em;
+        }
+        
+        .form-group input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid var(--primary-color);
+            color: var(--text-color);
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .form-group button {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .member-item {
+            border-left: 5px solid var(--primary-color);
+            background: #141414;
+        }
+
+        .member-profile-mock {
+            background-color: #333;
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* Gallery specific styles */
+        .upload-form-container {
+            border: 1px dashed var(--primary-color);
+            background: #1a1a1a;
+        }
+
+        .gallery-grid {
+            border-top: 1px solid var(--primary-color);
+        }
+
+        .gallery-item {
+            border: 1px solid var(--primary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>C. Rajesha &ndash; AIML Engineer (In-Training)</h1>
+            <p>an Artificial Intelligence and Machine Learning Engineer from Acharya Institute of Technology. I am passionate about solving real-world problems using AI, Machine Learning, and Data Science.<br>
+            Proudly representing Khonganahosuru Village Network.</p>
+        </header>
+
+        <a href="javascript:void(0);" id="register-link" class="cta-button">
+            JOIN THE KHONGANAHOSURU NETWORK
+        </a>
+
+        <section id="registration-details" class="page-section" style="display: none;">
+            <h2>Member Registration </h2>
+            <form id="registration-form">
+                <div class="form-group">
+                    <input type="text" id="member-name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="member-mobile" placeholder="Mobile Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="file" id="member-photo" accept="image/*">
+                    <small style="color: #999999;">(Photo upload functionality requires a server)</small>
+                </div>
+                <div class="form-group">
+                    <button type="submit">Register and Join</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="registered-members-list" class="page-section" style="display: none;">
+            <h2>Registered Khonganhosuru Network Members</h2>
+            <ul class="member-list" id="members-display">
+                <li class="member-item">
+                    <div class="member-profile-mock">IMG</div>
+                    <div class="member-info">
+                        <strong>Example Name 1</strong><br>
+                        Mobile: 99XXXXX001
+                    </div>
+                </li>
+                <li class="member-item">
+                    <div class="member-profile-mock">IMG</div>
+                    <div class="member-info">
+                        <strong>Example Name 2</strong><br>
+                        Mobile: 99XXXXX002
+                    </div>
+                </li>
+            </ul>
+            <p style="text-align: center; margin-top: 20px; color: #aaa;">(New registrations will appear here when the site is connected to a database.)</p>
+        </section>
+
+        <section class="page-section">
+            <h2>Khonganahosuru Village Highlights</h2>
+            <div class="content-grid">
+                <div class="card" data-card-id="channabasweswara">
+                    <h3>1. Sri Channabasaweswara Temple</h3>
+                    <p>A sacred space dedicated to Lord Channabasaweswara, representing devotion and tradition in our village.</p>
+                </div>
+                <div class="card" data-card-id="galimaramma">
+                    <h3>2. Sri Galimaramma Temple</h3>
+                    <p>The revered temple of Goddess Galimaramma, a place of strength, protection, and village unity.</p>
+                </div>
+                <div class="card" data-card-id="school">
+                    <h3>3. Village School Events</h3>
+                    <p>A hub for education and community growth, charting the future of our younger generation.</p>
+                </div>
+                <div class="card" data-card-id="farmers">
+                    <h3>4. Farmers' Community Activities</h3>
+                    <p>The backbone of our village. Photos highlight agricultural festivals and community harvests.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="photo-gallery-section" class="page-section" style="display: none;">
+            <h2 id="gallery-title">Event Photos for [Highlight Name]</h2>
+
+            <div class="upload-form-container">
+                <h3>Upload Event Photos</h3>
+                <form id="photo-upload-form">
+                    <div class="form-group">
+                        <input type="file" id="event-photos" accept="image/*" multiple required>
+                        <small style="color: #999;">Select one or more image files.</small>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit">Display Photos (Mock Upload)</button>
+                    </div>
+                </form>
+            </div>
+
+            <h3>Gallery</h3>
+            <div class="gallery-grid" id="content-gallery">
+                <p id="gallery-placeholder" style="grid-column: 1 / -1; text-align: center; color: #aaa;">No photos uploaded yet for this highlight.</p>
+            </div>
+        </section>
+
+        <p style="text-align: center; margin-top: 40px;">
+            <a href="whatsapp://send?text=Check out C. Rajesha's Khonganahosuru Network website! [YOUR LIVE WEBSITE URL HERE]" target="_blank" style="color: var(--primary-color);">
+                Share this link 
+            </a>
+        </p>
+
+    </div>
+
+    <script>
+        // --- JAVASCRIPT FOR FRONT-END INTERACTIVITY ---
+
+        const registerLink = document.getElementById('register-link');
+        const registrationDetails = document.getElementById('registration-details');
+        const registeredMembersList = document.getElementById('registered-members-list');
+        const registrationForm = document.getElementById('registration-form');
+        const membersDisplay = document.getElementById('members-display');
+        const highlightCards = document.querySelectorAll('.card'); // Renamed from templeCards
+
+        // New elements for the Photo Gallery feature
+        const photoGallerySection = document.getElementById('photo-gallery-section');
+        const galleryTitle = document.getElementById('gallery-title');
+        const photoUploadForm = document.getElementById('photo-upload-form');
+        const eventPhotosInput = document.getElementById('event-photos');
+        const contentGallery = document.getElementById('content-gallery'); // Renamed from templeGallery
+        const galleryPlaceholder = document.getElementById('gallery-placeholder');
+
+        // Data structure to hold images for all highlights (mock storage)
+        const highlightPhotos = {
+            'channabasaweswara': [],
+            'galimaramma': [],
+            'school': [],    // New highlight ID
+            'farmers': []    // New highlight ID
+        };
+        let activeCardId = null; // Tracks which highlight's photos are currently being managed
+
+        // 1. REGISTRATION FORM TOGGLE (Updated to show/hide on click)
+        registerLink.addEventListener('click', function() {
+            const isHidden = registrationDetails.style.display === 'none';
+
+            // Toggle visibility for both registration form and member list
+            registrationDetails.style.display = isHidden ? 'block' : 'none';
+            registeredMembersList.style.display = isHidden ? 'block' : 'none';
+
+            // Change button text
+            registerLink.textContent = isHidden ? 'CLOSE REGISTRATION FORM' : 'JOIN THE KHONGANAHOSURU NETWORK';
+            
+            // Scroll to the registration section if opening
+            if (isHidden) {
+                registrationDetails.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // 2. MOCK FORM SUBMISSION
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('member-name').value;
+            const mobile = document.getElementById('member-mobile').value;
+            
+            if (name && mobile) {
+                const newItem = document.createElement('li');
+                newItem.classList.add('member-item');
+                newItem.innerHTML = `
+                    <div class="member-profile-mock">IMG</div>
+                    <div class="member-info">
+                        <strong>${name}</strong><br>
+                        Mobile: ${mobile}
+                    </div>
+                `;
+                membersDisplay.prepend(newItem);
+                registrationForm.reset();
+                alert(`Success! ${name} is registered to the Khonganahosuru Network. (Note: This is a front-end mock.)`);
+            } else {
+                alert('Please enter your Full Name and Mobile Number.');
+            }
+        });
+
+        // 3. HIGHLIGHT CARD CLICK HANDLER (Updated to use new card IDs and names)
+        highlightCards.forEach(card => {
+            card.addEventListener('click', function() {
+                // Get the card ID from the data attribute
+                const cardId = this.getAttribute('data-card-id');
+                const cardName = this.querySelector('h3').textContent;
+                
+                // Set the active card and update the section title
+                activeCardId = cardId;
+                galleryTitle.textContent = `Event Photos for ${cardName.replace(/^\d+\.\s*/, '')}`; // Clean up the H3 text
+                
+                // Show the gallery section
+                photoGallerySection.style.display = 'block';
+                
+                // Scroll to the new section
+                photoGallerySection.scrollIntoView({ behavior: 'smooth' });
+
+                // Reset the file input and render the stored photos for this highlight
+                photoUploadForm.reset();
+                renderGallery(cardId);
+            });
+        });
+
+        // 4. PHOTO UPLOAD/DISPLAY HANDLER
+        photoUploadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!activeCardId) {
+                alert("Error: Please click on a highlight card first.");
+                return;
+            }
+
+            const files = eventPhotosInput.files;
+
+            if (files.length === 0) {
+                alert("Please select one or more images to display.");
+                return;
+            }
+
+            // Iterate over selected files
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        // Store the data URL in our mock structure
+                        highlightPhotos[activeCardId].push(event.target.result);
+                        renderGallery(activeCardId);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            photoUploadForm.reset();
+            alert(`Successfully prepared ${files.length} photo(s) for display! (Mock Upload)`);
+        });
+
+        // 5. GALLERY RENDERING FUNCTION
+        function renderGallery(cardId) {
+            const photos = highlightPhotos[cardId] || [];
+            contentGallery.innerHTML = ''; // Clear existing content
+
+            if (photos.length === 0) {
+                contentGallery.appendChild(galleryPlaceholder);
+                galleryPlaceholder.style.display = 'block';
+            } else {
+                galleryPlaceholder.style.display = 'none';
+                photos.forEach(src => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.classList.add('gallery-item');
+                    
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `Village Highlight Photo`;
+                    
+                    galleryItem.appendChild(img);
+                    contentGallery.appendChild(galleryItem);
+                });
+            }
+        }
+
+        // 6. INITIAL STATE SETUP
+        // Hide the gallery on page load
+        document.addEventListener('DOMContentLoaded', () => {
+             photoGallerySection.style.display = 'none';
+             // Registration and Member List are already set to display: none in HTML
+        });
+    </script>
+
+</body>
+</html>
